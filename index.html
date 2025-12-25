@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="heart.css">
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <canvas id="canvas"></canvas>
+
+    <section id="intro-screen" class="screen active">
+        <button class="btn-music-toggle" onclick="toggleMusic()" title="Tắt nhạc">🔊</button>
+        <div class="intro-content">
+            <h1>Merry Christmas</h1>
+            <p>Có một món quà nhỏ dành tặng người thương...</p>
+            <button class="btn-primary" onclick="goToTree()">Mở Quà Ngay 🎁</button>
+        </div>
+    </section>
+
+    <section id="tree-screen" class="screen hidden">
+        <button class="btn-music-toggle" onclick="toggleMusic()" title="Tắt nhạc">🔊</button>
+        <div class="top-content">
+            <h1 class="glow-text">Merry Christmas <br> My Sweetheart ❤️</h1>
+            <p class="message">"Diễm ơi, em biết không... Giáng sinh này, em là điều tuyệt vời nhất mà anh có!"</p>
+        </div>
+
+        <div class="decorations">
+            <img src="img/santa.png" class="deco santa" alt="" onerror="this.style.display='none'">
+
+        </div>
+
+        <div class="bottom-content">
+            <button class="btn-secondary" onclick="goToGallery()">Xem Album Của Chúng Mình 📸</button>
+        </div>
+    </section>
+
+    <section id="gallery-screen" class="screen hidden">
+        <button class="btn-back-corner-gallery" onclick="backToTree()">⬅ Cây thông</button>
+        <button class="btn-music-toggle-gallery" onclick="toggleMusic()" title="Tắt nhạc">🔊</button>
+        
+        <div class="gallery-header">
+            <h2>Kỷ Niệm Của Đôi Ta</h2>
+        </div>
+
+        <div class="gallery-container">
+            <div class="photo-card"><img src="img/p1.jpg" alt="1" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="caption">Ngày đầu tiên</div>
+            </div>
+            <div class="photo-card"><img src="img/p2.jpg" alt="2" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="caption">Những chuyến đi</div>
+            </div>
+            <div class="photo-card"><img src="img/p3.jpg" alt="3" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="caption">Nụ cười của em</div>
+            </div>
+            <div class="photo-card"><img src="img/p4.jpg" alt="4" onerror="this.src='https://via.placeholder.com/300'">
+                <div class="caption">Mãi bên nhau</div>
+            </div>
+        </div>
+
+        <div class="gallery-buttons">
+            <button class="btn-secondary" onclick="openLoveLetter()">💌 Đọc Thư Tình</button>
+            <button class="btn-primary" onclick="goToHeart()">❤️ Xem Điều Bất Ngờ Cuối Cùng ❤️</button>
+        </div>
+    </section>
+
+    <!-- Modal Form Thư Tình -->
+    <div id="love-letter-modal" class="love-letter-modal">
+        <div class="love-letter-content">
+            <span class="close-letter" onclick="closeLoveLetter()">&times;</span>
+            <div class="letter-header">
+                <h2>💌 Thư Gửi Người Yêu</h2>
+            </div>
+            <div class="letter-body">
+                <textarea id="love-letter-text">Gửi em Diễm của anh,
+
+Giáng sinh này, khi nhìn lại hành trình chúng ta đã đi cùng nhau, lòng anh tràn ngập lòng biết ơn. Anh muốn dành những lời này để cảm ơn em - người đã làm thay đổi cuộc đời anh theo cách đẹp đẽ nhất.
+
+Cảm ơn em đã đến bên anh, đã cho anh cơ hội được yêu và được yêu lại. Cảm ơn em vì những nụ cười, những khoảnh khắc hạnh phúc mà em đã mang đến. Cảm ơn em vì đã kiên nhẫn với anh, vì đã ở bên anh trong những lúc khó khăn.
+
+Cảm ơn em vì những kỷ niệm đẹp - những chuyến đi, những bữa ăn cùng nhau, những lúc ngồi nói chuyện đến khuya. Cảm ơn em vì đã cho anh cảm giác được yêu thương, được quan tâm, được trân trọng.
+
+Em không chỉ là người yêu của anh, mà còn là người bạn, người đồng hành, là nguồn động lực để anh cố gắng mỗi ngày. Em đã dạy anh biết yêu thương sâu sắc hơn, biết quan tâm đến người khác hơn, biết trân trọng những điều nhỏ bé trong cuộc sống.
+
+Anh biết rằng tình yêu không chỉ là những lời nói ngọt ngào, mà còn là những hành động, những hy sinh thầm lặng. Và em đã cho anh thấy điều đó. Em đã dành cho anh thời gian, sự quan tâm, và cả trái tim mình.
+
+Giáng sinh này, anh chỉ muốn nói lời cảm ơn em vì những gì đã qua và cả những điều đang chờ phía trước. Anh mong rằng mỗi người trong chúng ta sẽ luôn cố gắng, trưởng thành hơn mỗi ngày, theo đuổi những điều mình tin là đúng. Dù chặng đường phía trước ra sao, anh trân trọng những gì chúng ta đã có và những nỗ lực mà cả hai đang dành cho tương lai của riêng mình.
+
+Cảm ơn em vì đã là em - người mà anh yêu, người đã giúp anh rất nhiều trên đời này.
+
+Yêu em,
+Anh của em ❤️</textarea>
+            </div>
+            <div class="letter-footer">
+                <!-- <button class="btn-save-letter" onclick="saveLoveLetter()">💾 Lưu Thư</button> -->
+                <button class="btn-close-letter" onclick="closeLoveLetter()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="heart-screen" class="screen hidden">
+        <button class="btn-back-corner" onclick="backToGallery()">⬅ Album</button>
+        <button id="music-toggle-btn" class="btn-music-toggle" onclick="toggleMusic()" title="Tắt nhạc">🔊</button>
+
+        <canvas id="heart-canvas"></canvas>
+
+        <div class="center-message">I Love You</div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="heart.js"></script>
+</body>
+
+</html>

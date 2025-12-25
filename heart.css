@@ -1,0 +1,123 @@
+/* --- heart.css --- */
+
+#heart-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+}
+
+#heart-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    /* Hiệu ứng làm mờ nhẹ để các hạt trông lung linh hơn */
+    filter: blur(0.5px);
+}
+
+/* Chữ I Love You */
+.center-message {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ff3333;
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px red, 0 0 40px #ff007f;
+    z-index: 20;
+    white-space: nowrap;
+    animation: heartTextPulse 1.5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+/* Nút quay lại */
+.btn-back-corner {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-back-corner:hover {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 10px white;
+}
+
+/* Nút tắt/bật nhạc */
+.btn-music-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-music-toggle:hover {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 10px white;
+    transform: scale(1.1);
+}
+
+/* Nhịp đập cho chữ */
+@keyframes heartTextPulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .center-message {
+        font-size: 2rem;
+        top: 75%;
+    }
+    
+    #heart-canvas {
+        width: 100vw;
+        height: 100vh;
+    }
+    
+    .btn-back-corner,
+    .btn-music-toggle {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-music-toggle {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+}
