@@ -64,15 +64,20 @@ function initHeartCanvas() {
 }
 
 function resizeHeart() {
-    heartWidth = heartCanvas.width = window.innerWidth;
-    heartHeight = heartCanvas.height = window.innerHeight;
-    
-    // Tạo lại particles khi resize để phù hợp với kích thước mới
-    if (heartParticles.length > 0) {
-        createHeartParticles();
-        createBorderParticles();
-    }
+    const dpr = window.devicePixelRatio || 1;
+
+    heartWidth = window.innerWidth;
+    heartHeight = window.innerHeight;
+
+    heartCanvas.width = heartWidth * dpr;
+    heartCanvas.height = heartHeight * dpr;
+
+    heartCanvas.style.width = heartWidth + "px";
+    heartCanvas.style.height = heartHeight + "px";
+
+    hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+
 
 // Công thức toán học hình trái tim
 function getHeartPoint(t) {
